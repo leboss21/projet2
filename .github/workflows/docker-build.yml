@@ -1,0 +1,16 @@
+name: Mon troisième CI
+on:
+  push:
+    tags:
+      - 'v*'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: Checkout du code
+
+        uses: actions/checkout@v4
+      - name: Build de l'image Docker
+
+        run: docker build -t mon-app:${{ github.ref_name }} .
